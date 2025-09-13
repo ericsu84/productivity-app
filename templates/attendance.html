@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Absensi</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f8f9fa; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+        .nav a { margin-right: 15px; text-decoration: none; color: #007bff; }
+        .attendance-container { max-width: 600px; margin: 0 auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        .btn { padding: 10px 15px; margin: 5px; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+        .btn-primary { background-color: #007bff; color: white; }
+        .btn-success { background-color: #28a745; color: white; }
+        .btn-warning { background-color: #ffc107; color: black; }
+        .btn-danger { background-color: #dc3545; color: white; }
+        .btn:disabled { background-color: #cccccc; cursor: not-allowed; }
+        .status { margin-top: 20px; padding: 10px; border-radius: 4px; }
+        .success { background-color: #d4edda; color: #155724; }
+        .danger { background-color: #f8d7da; color: #721c24; }
+        .info { background-color: #d1ecf1; color: #0c5460; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Sistem Absensi</h1>
+        <div class="nav">
+            <a href="{{ url_for('dashboard') }}">Dashboard</a>
+            <a href="{{ url_for('logout') }}">Logout</a>
+        </div>
+    </div>
+
+    <div class="attendance-container">
+        <h2>Halo, {{ session.username }}!</h2>
+        <p>Tanggal: {{ now.date() }} | Waktu Sekarang: {{ now.time().strftime('%H:%M:%S') }}</p>
+
+        <form method="POST">
+            <button type="submit" name="action" value="time_in" class="btn btn-primary"
+                {% if attendance and attendance.time_in %}disabled{% endif %}>
+                {% if attendance and attendance.time_in %}
+                    Sudah Absen Masuk ({{ attendance.time_in.strftime('%H:%M') }})
+                {% else %}
+                    Absen Masuk
+                {% endif %}
+            </button>
+
+            <button type="submit" name="action" value="break_in" class="btn btn-warning"
+                {% if not attendance or not attendance.time_in or attendance.break_in %}disabled{% endif %}>
+                {% if attendance and attendance.break_in %}
+                    Sudah Istirahat ({{ attendance.break_in.strftime('%H:%M') }})
+                {% else %}
+                    Mulai Istirahat
+                {% endif %}
+            </button>
+
+            <button type="submit" name="action" value="break_out" class="btn btn-warning"
+                {% if not attendance or not attendance.break_in or attendance.break_out %}disabled{% endif %}>
+                {% if attendance and attendance.break_out %}
+                    Selesai Istirahat ({{ attendance.break_out.strftime('%H:%M') }})
+                {% else %}
+                    Selesai Istirahat
+                {% endif %}
+            </button>
+
+            <button type="submit" name="action" value="time_out" class="btn btn-danger"
+                {% if not attendance or not attendance.time_in or attendance.time_out %}disabled{% endif %}>
+                {% if attendance and attendance.time_out %}
+                    Sudah Absen Pulang ({{ attendance.time_out.strftime('%H:%M') }})
+                {% else %}
+                    Absen Pulang
+                {% endif %}
+            </button>
+        </form>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="status {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+</body>
+</html>

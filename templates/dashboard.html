@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background-color: #f8f9fa; }
+        .header { display: flex; justify-content: space-between; align-items: center; background-color: white; padding: 1rem; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+        .logout-btn { background-color: #dc3545; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px; }
+        .logout-btn:hover { background-color: #c82333; }
+        .welcome { color: #333; }
+        .content { margin-top: 2rem; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="welcome">Halo, {{ username }}! 👋</h1>
+        <a href="{{ url_for('logout') }}" class="logout-btn">Logout</a>
+    </div>
+    <div class="content">
+        <p><strong>Role Anda:</strong> {{ role }}</p>
+        <p>Ini adalah halaman dashboard. Di sini nanti akan ditampilkan progress KPI, daily quest, dan menu-menu lainnya.</p>
+        <hr>
+        <h3>Menu:</h3>
+        <ul>
+            <li><a href="{{ url_for('attendance') }}">Absensi</a></li>
+            <li>Antrian & Report Penjualan (Coming Soon)</li>
+            <li>Aktivitas (Coming Soon)</li>
+            <li>KPI & Target (Coming Soon)</li>
+            <li>Pricelist & Promo (Coming Soon)</li>
+        </ul>
+        <p><em>Aplikasi dalam tahap pengembangan. Fitur akan ditambahkan secara bertahap.</em></p>
+    </div>
+</body>
+</html>
